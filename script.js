@@ -1,146 +1,88 @@
 /* ===== EDIT YOUR CONTENT HERE ===== */
-const bootLines = [
-  "> BOOTING AGNI_OS v2.0 ... OK",
-  "> LOADING SYSTEMS_ENGINEERING ... OK",
-  "> LOADING GAMEPLAY_DESIGN ... OK",
-  "> LOADING LEVEL_DESIGN ... OK",
-  "> LOADING ENEMY_AI ... OK",
-  "> LOADING TECH_ART (SHADERS/VFX/PARTICLES) ... OK",
-  "> LOADING AUDIO_DESIGN ... OK",
-  "> LOADING SUBSTANCE_DESIGN ... OK",
-  "> LOADING HORROR_ATMOSPHERE ... OK",
-  "> NEW QUESTS ... IN PROGRESS █"
+const LINKS = {
+  showreel: "https://www.youtube.com/playlist?list=PLxhPj5APQwK2ZCfQpdn5zuvG6CC72FgKU",
+  github: "https://github.com/Ballsy-Brit",
+  studio: "https://studio.agni.com",
+  facebook: "https://www.facebook.com/StudiosAgni",
+  studioLinkedin: "https://bd.linkedin.com/company/studios-agni",
+  cv: "Md_Tawhidul_Hoque_CV.pdf"
+};
+const disciplines = ["Game Developer","Systems Engineer","Game Designer","Technical Artist"];
+const skills = [
+  ["Gameplay Programming",["Gameplay programming","Gameplay mechanics","Modular gameplay systems","C#","C++","Unity","Unreal Engine"]],
+  ["System Engineering",["Modular architecture","Interactive systems","Gameplay frameworks","Save/load systems","Performance optimization"]],
+  ["Game AI",["Enemy AI","Behaviour systems","Game mechanics","Level design","Environmental interactions"]],
+  ["Technical Art",["Shader development","VFX and particles","Material creation","Lighting","Rendering and optimization"]],
+  ["3D & Environment Art",["Basic 3D modelling","Hard-surface modelling","Texturing","Substance Designer","Substance Painter","Blender"]],
+  ["Audio",["Sound design","Audio implementation","FMOD"]]
 ];
-const roles = ["GAME DEVELOPER","SYSTEMS ENGINEER","TECH ARTIST","GAME AI PROGRAMMER","LEVEL DESIGNER"];
-const chips = ["Gameplay systems","Level design","Enemy AI","Tech art","Audio","Texturing"];
-const specs = [
-  "Gameplay systems and mechanics",
-  "Level design and world building",
-  "Enemy AI and behavior",
-  "Technical art, shaders and rendering",
-  "VFX and particle effects",
-  "Audio design and implementation",
-  "Texturing with Substance Designer",
-  "Performance and optimization"
+/* img: add a screenshot path (e.g. "img/rusty.webp") to show it; none were in the uploaded files */
+const proProjects = [
+  {name:"Rusty Rampage", status:"Released", live:1, kind:"Studio game on Steam", role:"Team project: developed by the Agni Studios team, which I am part of.", text:"Agni Studios' in-house game, released on Steam.", link:"https://store.steampowered.com/app/5069350/Rusty_Rampage/", label:"View on Steam", img:""},
+  {name:"Isometric Action Game", status:"In development", kind:"Classified", role:"", text:"Details withheld under NDA.", img:""}
 ];
-
-const reel = [ // id = part after v= or youtu.be/
-  {id:"CNe7auWREJg", title:"Enemy AI", note:"Reactive enemy behavior"},
-  {id:"TKDc0czBzjk", title:"Room Variant Controller", note:"Room variation system"},
-  {id:"IK6MtoZt9go", title:"Look Trigger System", note:"Events driven by player gaze"},
-  {id:"1xmeOEdt6fU", title:"Reactive Water Shader", note:"Water that reacts to the player"},
-  {id:"8mMF5NCAXiw", title:"Vertex Paint Shader and Customizable Water Shader", note:"Painting textures and noise on environment meshes including water"},
-  {id:"toMOigFwf_4", title:"In Game Menu Screen UI and Modular Map System", note:"Using UI Toolkit and Figma to build menu screens and explorable maps"}
+const personalProjects = [
+  {name:"Project Ouroboros", status:"In progress", live:1, kind:"Psychological horror", role:"Gameplay programming, modular systems, enemy AI, level design, technical art, shaders and VFX, audio implementation.", text:"Modular gameplay systems, reactive AI and immersive environments.", link:"https://ballsy-brit.itch.io/ouroboros-game", label:"Play on itch.io", link2:"https://github.com/Ballsy-Brit/Public-Version-Project-Ouroboros", label2:"Source code", img:""},
+  {name:"Projekt Upior", status:"In progress", kind:"Survival horror", role:"Independent project.", text:"Survival horror game based on true events.", img:""}
 ];
-const games = [
-  {name:"Project Ouroboros", type:"MAIN QUEST", status:"IN PROGRESS", text:"A psychological horror game built around modular systems, reactive AI and immersive environments.", link:"https://ballsy-brit.itch.io/ouroboros-game", label:"Play on itch.io"},
-  {name:"Projekt Upior", type:"SIDE QUEST", status:"IN PROGRESS", text:"Survival horror game based on true events."},
-  {name:"Top-down Action Game", type:"SIDE QUEST", status:"IN PROGRESS", text:"Details coming soon."},
-  {name:"Rusty Rampage", type:"SIDE QUEST", status:"CLEARED", text:"Agni Studio's in-house game, released on Steam.", link:"https://store.steampowered.com/app/5069350/Rusty_Rampage/", label:"View on Steam"}
-];
-const abilities = [
-  ["Gameplay design","Core mechanics, game feel and player progression."],
-  ["Systems engineering","Reusable, modular code for gameplay features."],
-  ["Game AI","Enemies that see, hear, decide and react to the player."],
-  ["Technical art","Shaders, VFX and particles that look good and run fast."],
-  ["Texturing","Realistic materials made in Substance Designer and Painter."],
-  ["Audio","Sound design and in-game audio implementation."],
-  ["Level design","Layout, pacing and environment dressing."],
-  ["Optimization","Profiling and fixing performance problems."]
-];
-const inventory = [
-  ["Game development",["Unity","Unreal Engine","C#","C++","Blender","Substance Designer","Substance Painter"]],
-  ["Web development",["JavaScript","TypeScript","React","Node.js","Express","HTML","CSS","Tailwind","PHP"]],
-  ["Databases and other tools",["MongoDB","MySQL","PostgreSQL","Linux","Flutter","Python","Java"]]
+const reel = [
+  {id:"CNe7auWREJg", cat:"AI", title:"Enemy AI", note:"Reactive enemy behavior."},
+  {id:"TKDc0czBzjk", cat:"Systems", title:"Room Variant Controller", note:"Room variation system."},
+  {id:"IK6MtoZt9go", cat:"Gameplay", title:"Look Trigger System", note:"Events driven by player gaze."},
+  {id:"1xmeOEdt6fU", cat:"Tech art", title:"Reactive Water Shader", note:"Water that reacts to the player."},
+  {id:"8mMF5NCAXiw", cat:"Tech art", title:"Vertex Paint Shader and Customizable Water Shader", note:"Painting textures and noise on environment meshes including water."},
+  {id:"toMOigFwf_4", cat:"UI & Systems", title:"In Game Menu Screen UI and Modular Map System", note:"UI Toolkit and Figma used to build menu screens and explorable maps."}
 ];
 
-/* ===== ENGINE (no need to edit below) ===== */
+/* ===== ENGINE ===== */
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ext = 'target="_blank" rel="noopener"';
 
-async function typeInto(el, text, speed = 28) {
-  if (still) { el.textContent = text; return; }
-  el.textContent = "";
-  for (const ch of text) { el.textContent += ch; await sleep(speed); }
-}
+$("heroLinks").innerHTML = [
+  `<a class="btn" href="${LINKS.showreel}" ${ext}>SHOWREEL</a>`,
+  `<a class="btn" href="${LINKS.github}" ${ext}>GITHUB</a>`,
+  LINKS.cv ? `<a class="btn" href="${LINKS.cv}" download>DOWNLOAD CV</a>` : ""
+].join("");
+$("studioLinks").innerHTML = [["WEBSITE",LINKS.studio],["FACEBOOK",LINKS.facebook],["LINKEDIN",LINKS.studioLinkedin]]
+  .map(([n,u]) => `<a class="btn" href="${u}" ${ext} aria-label="Agni Studios ${n.toLowerCase()}">${n}</a>`).join("");
+$("disciplines").innerHTML = disciplines.map((d,i) => `<li><span>0${i+1}</span>${d}</li>`).join("");
+$("skills").innerHTML = skills.map(([t,l]) => `<div><h3>${t}</h3><p>${l.join(", ")}</p></div>`).join("");
 
-// Render content
-$("chips").innerHTML = chips.map(c => `<span class="chip">${c}</span>`).join("");
-$("specs").innerHTML = specs.map(s => `<li>${s}</li>`).join("");
-$("reel").innerHTML = reel.map(v => `
-  <article class="card vid">
-    <a class="thumb" href="https://youtu.be/${v.id}" target="_blank" rel="noopener" data-id="${v.id}" aria-label="${esc(v.title)}">
-      <img loading="lazy" src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${esc(v.title)} thumbnail"></a>
-    <div class="info"><h3>${esc(v.title)}</h3><p>${esc(v.note)}</p></div></article>`).join("");
-$("gamelist").innerHTML = games.map(g => `
-  <article class="card"><span class="status">${g.status}</span> <span class="status dim">${g.type}</span><h3 class="t">${esc(g.name)}</h3><p>${esc(g.text)}</p>
-  ${g.link ? `<p><a href="${g.link}" target="_blank" rel="noopener">${esc(g.label)}</a></p>` : ""}</article>`).join("");
-$("abilities").innerHTML = abilities.map(a => `<article class="card"><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join("");
-$("inventory").innerHTML = inventory.map(i => `<article class="card"><h3>${i[0]}</h3><div class="tags">${i[1].map(t => `<span>${t}</span>`).join("")}</div></article>`).join("");
+const proj = p => `<article class="card proj"><div class="shot${p.img ? "" : " empty"}">${p.img ? `<img loading="lazy" src="${p.img}" alt="${esc(p.name)} screenshot">` : `<span>${esc(p.kind)}</span>`}</div>
+<div class="body"><span class="status${p.live ? " live" : ""}">${p.status.toUpperCase()}</span><h3>${esc(p.name)}</h3>
+${p.role ? `<p class="role-l">${esc(p.role)}</p>` : ""}<p>${esc(p.text)}</p>
+${p.link ? `<a class="go" href="${p.link}" ${ext}>${esc(p.label)}</a>` : ""}${p.link2 ? `<a class="go" href="${p.link2}" ${ext}>${esc(p.label2)}</a>` : ""}</div></article>`;
+$("pro").innerHTML = proProjects.map(proj).join("");
+$("personal").innerHTML = personalProjects.map(proj).join("");
 
-// Hover preview on video cards
-document.querySelectorAll(".thumb").forEach(t => {
-  const id = t.dataset.id;
-  const start = () => {
-    if (t.querySelector("iframe")) return;
-    const f = document.createElement("iframe");
+$("reel").innerHTML = reel.map(v => `<article class="card vid">
+<a class="thumb" href="https://youtu.be/${v.id}" ${ext} data-id="${v.id}" aria-label="Watch ${esc(v.title)}"><img loading="lazy" src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${esc(v.title)} thumbnail"></a>
+<div class="info"><span class="cat">${esc(v.cat)}</span><h3>${esc(v.title)}</h3><p>${esc(v.note)}</p></div></article>`).join("");
+
+// Hover preview (desktop only)
+if (matchMedia("(hover:hover)").matches && !still) document.querySelectorAll(".thumb").forEach(t => {
+  const start = () => { if (t.querySelector("iframe")) return; const f = document.createElement("iframe"); const id = t.dataset.id;
     f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1`;
-    f.allow = "autoplay; encrypted-media"; f.tabIndex = -1; f.style.pointerEvents = "none";
-    t.appendChild(f); t.classList.add("live");
-  };
+    f.allow = "autoplay; encrypted-media"; f.tabIndex = -1; f.title = "Preview"; f.style.pointerEvents = "none"; t.appendChild(f); t.classList.add("live"); };
   const stop = () => { t.querySelector("iframe")?.remove(); t.classList.remove("live"); };
-  if (matchMedia("(hover:hover)").matches && !still) {
-    t.addEventListener("mouseenter", start); t.addEventListener("mouseleave", stop);
-    t.addEventListener("focus", start); t.addEventListener("blur", stop);
-  }
+  t.addEventListener("mouseenter", start); t.addEventListener("mouseleave", stop); t.addEventListener("focus", start); t.addEventListener("blur", stop);
 });
 
-// Scroll progress bar
-addEventListener("scroll", () => {
-  const h = document.documentElement;
-  $("prog").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-});
+// Mobile menu
+const menu = $("menu"), links = $("links");
+menu.onclick = () => menu.setAttribute("aria-expanded", links.classList.toggle("open"));
+links.onclick = e => { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } };
 
-// Achievement toast
-let toastTimer;
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
-}
+// Scroll progress + active nav link
+addEventListener("scroll", () => { const h = document.documentElement; $("prog").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, {passive:true});
+const navA = [...links.querySelectorAll("a")];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navA.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("header.hero, section").forEach(s => spy.observe(s));
 
-// Typewriter on section headings and .type blocks when scrolled into view
-const io = new IntersectionObserver(entries => entries.forEach(e => {
-  if (!e.isIntersecting) return;
-  io.unobserve(e.target);
-  const s = e.target;
-  typeInto(s.querySelector("h2"), s.dataset.title, 45);
-  s.querySelectorAll(".type").forEach(el => typeInto(el, el.dataset.text.replace(/&#10;/g, "\n"), 18));
-  toast(s.dataset.ach);
-}), {threshold: .35});
-document.querySelectorAll("section").forEach(s => io.observe(s));
-
-// Hero: type name, boot log, then cycle roles
-(async () => {
-  await typeInto($("name"), "MD. TAWHIDUL HOQUE", 60);
-  const boot = $("boot");
-  for (const l of bootLines) { boot.textContent += l + "\n"; await sleep(still ? 0 : 160); }
-  let i = 0;
-  while (true) {
-    await typeInto($("role"), roles[i % roles.length], 70);
-    if (still) break;
-    await sleep(1600);
-    while ($("role").textContent.length) { $("role").textContent = $("role").textContent.slice(0, -1); await sleep(35); }
-    i++;
-  }
-})();
-$("yr") && ($("yr").textContent = new Date().getFullYear());
-
-// Avatar: uses avatar.jpg / .png / .webp if you add one next to index.html, else the silhouette
-(() => {
-  const srcs = ["avatar.jpg", "avatar.png", "avatar.webp"]; let i = 0; const img = $("photo");
-  img.onload = () => { img.hidden = false; $("sil").style.display = "none"; img.parentElement.classList.add("photo"); };
+// Avatar: uses avatar.jpg/.png/.webp if present, else the default silhouette
+(() => { const srcs = ["avatar.jpg","avatar.png","avatar.webp"]; let i = 0; const img = $("photo");
+  img.onload = () => { img.hidden = false; $("sil").style.display = "none"; };
   img.onerror = () => { if (++i < srcs.length) img.src = srcs[i]; };
-  img.src = srcs[0];
-})();
+  img.src = srcs[0]; })();
