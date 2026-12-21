@@ -38,24 +38,25 @@ const reel = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+if (!LINKS.facebook) console.info("Set LINKS.facebook in script.js to show the AGNI FACEBOOK button.");
 const ext = 'target="_blank" rel="noopener"';
 
 $("heroLinks").innerHTML = [
   `<a class="btn primary" href="${LINKS.showreel}" ${ext}>SHOWREEL</a>`,
   `<a class="btn" href="${LINKS.github}" ${ext}>GITHUB</a>`,
   `<a class="btn" href="${LINKS.studio}" ${ext}>STUDIO AGNI</a>`,
-  LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : `<span class="btn todo" title="Set LINKS.facebook in script.js">AGNI FACEBOOK (link needed)</span>`,
+  LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : "",
   LINKS.cv ? `<a class="btn" href="${LINKS.cv}" ${ext}>CV</a>` : ""
 ].join("");
 $("studioLinks").innerHTML = [
   `<a class="btn" href="${LINKS.studio}" ${ext}>STUDIO AGNI</a>`,
-  LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : `<span class="btn todo">AGNI FACEBOOK (link needed)</span>`
+  LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : ""
 ].join("");
 $("disciplines").innerHTML = disciplines.map((d,i) => `<li><span>0${i+1}</span>${d}</li>`).join("");
 $("skills").innerHTML = skills.map(([t,l]) => `<div><h3>${t}</h3><ul class="tags">${l.map(x => `<li${/^(C#|C\+\+|Unity|Unreal Engine|Blender|FMOD|Substance)/.test(x) ? ' class="k"' : ""}>${x}</li>`).join("")}</ul></div>`).join("");
 $("extra").textContent = extra + ".";
 
-const proj = p => `<article class="card proj"><div class="shot">${p.img ? `<img loading="lazy" src="${p.img}" alt="${esc(p.name)} screenshot">` : "Screenshot to be added"}</div>
+const proj = p => `<article class="card proj"><div class="shot${p.img ? "" : " empty"}">${p.img ? `<img loading="lazy" src="${p.img}" alt="${esc(p.name)} screenshot">` : `<span>${esc(p.kind)}</span>`}</div>
 <div class="body"><span class="status${p.live ? " live" : ""}">${p.status.toUpperCase()} &middot; ${esc(p.kind)}</span><h3>${esc(p.name)}</h3>
 <p class="role-l">${esc(p.role)}</p><p>${esc(p.text)}</p>
 ${p.link ? `<a class="go" href="${p.link}" ${ext}>${esc(p.label)}</a>` : ""}${p.link2 ? `<a class="go" style="margin-top:0" href="${p.link2}" ${ext}>${esc(p.label2)}</a>` : ""}</div></article>`;

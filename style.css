@@ -1,11 +1,11 @@
-:root{--bg:#111315;--card:#1A1D21;--red:#F05A5F;--text:#F1EEE8;--brass:#D9AA57;--mute:#9A9DA2;--line:#2c3036;
+:root{--bg:#111315;--card:#1A1D21;--cardA:rgba(26,29,33,.88);--red:#F05A5F;--text:#F1EEE8;--brass:#D9AA57;--mute:#9A9DA2;--line:#2c3036;
 --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("frame.webp") center bottom/cover no-repeat;opacity:.3}
-@media(max-width:1500px){body::before{opacity:.15}}
-@media(max-width:800px){body::before{opacity:.1}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("frame.webp") center bottom/cover no-repeat;opacity:.45}
+@media(max-width:1500px){body::before{opacity:.32}}
+@media(max-width:800px){body::before{opacity:.2}}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .hud{position:fixed;top:0;left:0;right:0;z-index:30;height:20px;display:flex;align-items:center;gap:12px;padding:0 5vw;background:var(--bg);border-bottom:1px solid var(--line);font:500 .65rem var(--mono);color:var(--brass);letter-spacing:.12em}
@@ -46,7 +46,7 @@ h3{font:700 1.15rem var(--display);margin-bottom:6px}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
 @media(max-width:800px){.two{grid-template-columns:1fr}}
 .lead{font-size:1.2rem;max-width:56ch;margin-bottom:14px}
-.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px}
+.panel,.card{background:var(--cardA);border:1px solid var(--line);border-radius:4px;padding:20px}
 .exp h3{margin-top:6px}.exp .cta{margin-top:16px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px;margin-bottom:24px}
 .skills h3{font-size:1rem;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -81,3 +81,4 @@ h3{font:700 1.15rem var(--display);margin-bottom:6px}
 footer{text-align:center;padding:40px;color:var(--brass);border-top:1px solid var(--line);font:500 .8rem var(--mono);letter-spacing:.2em}
 .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.cur{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.shot.empty{aspect-ratio:21/6;background:repeating-linear-gradient(135deg,#1c2025 0 12px,#181b1f 12px 24px);border-bottom:1px solid var(--line);color:var(--brass);letter-spacing:.08em;text-transform:uppercase}
