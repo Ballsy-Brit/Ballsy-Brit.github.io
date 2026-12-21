@@ -8,18 +8,17 @@ const LINKS = {
 };
 const disciplines = ["Game Developer","Systems Engineer","Game Designer","Technical Artist"];
 const skills = [
-  ["Gameplay Engineering",["Gameplay programming","Gameplay mechanics","Modular gameplay systems","C#","C++","Unity","Unreal Engine"]],
-  ["Systems Engineering",["Modular architecture","Interactive systems","Gameplay frameworks","Save/load systems","Performance optimization"]],
-  ["AI & Game Design",["Enemy AI","Behaviour systems","Game mechanics","Level design","Environmental interactions"]],
+  ["Gameplay Programming",["Gameplay programming","Gameplay mechanics","Modular gameplay systems","C#","C++","Unity","Unreal Engine"]],
+  ["System Engineering",["Modular architecture","Interactive systems","Gameplay frameworks","Save/load systems","Performance optimization"]],
+  ["Game AI",["Enemy AI","Behaviour systems","Game mechanics","Level design","Environmental interactions"]],
   ["Technical Art",["Shader development","VFX and particles","Material creation","Lighting","Rendering and optimization"]],
   ["3D & Environment Art",["Basic 3D modelling","Hard-surface modelling","Texturing","Substance Designer","Substance Painter","Blender"]],
   ["Audio",["Sound design","Audio implementation","FMOD"]]
 ];
-const extra = "JavaScript, TypeScript, React, Node.js, Express, HTML, CSS, Tailwind, PHP, Python, Java, Flutter, Linux, MongoDB, MySQL, PostgreSQL";
 /* img: add a screenshot path (e.g. "img/rusty.webp") to show it; none were in the uploaded files */
 const proProjects = [
-  {name:"Rusty Rampage", status:"Released", live:1, kind:"Studio game on Steam", role:"Developed at Studio Agni as part of the team.", text:"Agni Studio's in-house game on Steam.", link:"https://store.steampowered.com/app/5069350/Rusty_Rampage/", label:"View on Steam", img:""},
-  {name:"Top-down action game", status:"In development", kind:"Top-down / isometric action", role:"Technical art, environment design, level design, shaders and visual development.", text:"Inspired by Death's Door, with Bengal folklore creatures, riverine villages and forests. Combat, exploration and supernatural threats. Title not yet announced.", img:""}
+  {name:"Rusty Rampage", status:"Released", live:1, kind:"Studio game on Steam", role:"Team project: developed by the Studio Agni team, which I am part of.", text:"Studio Agni's in-house game, released on Steam.", link:"https://store.steampowered.com/app/5069350/Rusty_Rampage/", label:"View on Steam", img:""},
+  {name:"Isometric Action Game", status:"In development", kind:"Classified", role:"", text:"Details withheld under NDA.", img:""}
 ];
 const personalProjects = [
   {name:"Project Ouroboros", status:"In progress", live:1, kind:"Psychological horror", role:"Gameplay programming, modular systems, enemy AI, level design, technical art, shaders and VFX, audio implementation.", text:"Modular gameplay systems, reactive AI and immersive environments.", link:"https://ballsy-brit.itch.io/ouroboros-game", label:"Play on itch.io", link2:"https://github.com/Ballsy-Brit/Public-Version-Project-Ouroboros", label2:"Source code", img:""},
@@ -53,13 +52,12 @@ $("studioLinks").innerHTML = [
   LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : ""
 ].join("");
 $("disciplines").innerHTML = disciplines.map((d,i) => `<li><span>0${i+1}</span>${d}</li>`).join("");
-$("skills").innerHTML = skills.map(([t,l]) => `<div><h3>${t}</h3><ul class="tags">${l.map(x => `<li${/^(C#|C\+\+|Unity|Unreal Engine|Blender|FMOD|Substance)/.test(x) ? ' class="k"' : ""}>${x}</li>`).join("")}</ul></div>`).join("");
-$("extra").textContent = extra + ".";
+$("skills").innerHTML = skills.map(([t,l]) => `<div><h3>${t}</h3><p>${l.join(", ")}</p></div>`).join("");
 
 const proj = p => `<article class="card proj"><div class="shot${p.img ? "" : " empty"}">${p.img ? `<img loading="lazy" src="${p.img}" alt="${esc(p.name)} screenshot">` : `<span>${esc(p.kind)}</span>`}</div>
-<div class="body"><span class="status${p.live ? " live" : ""}">${p.status.toUpperCase()} &middot; ${esc(p.kind)}</span><h3>${esc(p.name)}</h3>
-<p class="role-l">${esc(p.role)}</p><p>${esc(p.text)}</p>
-${p.link ? `<a class="go" href="${p.link}" ${ext}>${esc(p.label)}</a>` : ""}${p.link2 ? `<a class="go" style="margin-top:0" href="${p.link2}" ${ext}>${esc(p.label2)}</a>` : ""}</div></article>`;
+<div class="body"><span class="status${p.live ? " live" : ""}">${p.status.toUpperCase()}</span><h3>${esc(p.name)}</h3>
+${p.role ? `<p class="role-l">${esc(p.role)}</p>` : ""}<p>${esc(p.text)}</p>
+${p.link ? `<a class="go" href="${p.link}" ${ext}>${esc(p.label)}</a>` : ""}${p.link2 ? `<a class="go" href="${p.link2}" ${ext}>${esc(p.label2)}</a>` : ""}</div></article>`;
 $("pro").innerHTML = proProjects.map(proj).join("");
 $("personal").innerHTML = personalProjects.map(proj).join("");
 
@@ -85,7 +83,7 @@ links.onclick = e => { if (e.target.tagName === "A") { links.classList.remove("o
 addEventListener("scroll", () => { const h = document.documentElement; $("prog").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, {passive:true});
 const navA = [...links.querySelectorAll("a")];
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navA.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-40% 0px -55% 0px"});
-document.querySelectorAll("section").forEach(s => spy.observe(s));
+document.querySelectorAll("header.hero, section").forEach(s => spy.observe(s));
 
 // Avatar: uses avatar.jpg/.png/.webp if present, else the default silhouette
 (() => { const srcs = ["avatar.jpg","avatar.png","avatar.webp"]; let i = 0; const img = $("photo");
