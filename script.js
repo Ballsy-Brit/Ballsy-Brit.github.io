@@ -2,9 +2,10 @@
 const LINKS = {
   showreel: "https://www.youtube.com/playlist?list=PLxhPj5APQwK2ZCfQpdn5zuvG6CC72FgKU",
   github: "https://github.com/Ballsy-Brit",
-  studio: "https://studio.agni.com",   // existing URL from the old site: please verify it is the official one
-  facebook: "",                        // TODO: paste Studio Agni's official Facebook page URL
-  cv: ""                               // TODO: path to your CV PDF, e.g. "cv.pdf"
+  studio: "https://studio.agni.com",
+  facebook: "https://www.facebook.com/StudiosAgni",
+  studioLinkedin: "https://bd.linkedin.com/company/studios-agni",
+  cv: "Md_Tawhidul_Hoque_CV.pdf"
 };
 const disciplines = ["Game Developer","Systems Engineer","Game Designer","Technical Artist"];
 const skills = [
@@ -17,7 +18,7 @@ const skills = [
 ];
 /* img: add a screenshot path (e.g. "img/rusty.webp") to show it; none were in the uploaded files */
 const proProjects = [
-  {name:"Rusty Rampage", status:"Released", live:1, kind:"Studio game on Steam", role:"Team project: developed by the Studio Agni team, which I am part of.", text:"Studio Agni's in-house game, released on Steam.", link:"https://store.steampowered.com/app/5069350/Rusty_Rampage/", label:"View on Steam", img:""},
+  {name:"Rusty Rampage", status:"Released", live:1, kind:"Studio game on Steam", role:"Team project: developed by the Agni Studios team, which I am part of.", text:"Agni Studios' in-house game, released on Steam.", link:"https://store.steampowered.com/app/5069350/Rusty_Rampage/", label:"View on Steam", img:""},
   {name:"Isometric Action Game", status:"In development", kind:"Classified", role:"", text:"Details withheld under NDA.", img:""}
 ];
 const personalProjects = [
@@ -37,20 +38,15 @@ const reel = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-if (!LINKS.facebook) console.info("Set LINKS.facebook in script.js to show the AGNI FACEBOOK button.");
 const ext = 'target="_blank" rel="noopener"';
 
 $("heroLinks").innerHTML = [
-  `<a class="btn primary" href="${LINKS.showreel}" ${ext}>SHOWREEL</a>`,
+  `<a class="btn" href="${LINKS.showreel}" ${ext}>SHOWREEL</a>`,
   `<a class="btn" href="${LINKS.github}" ${ext}>GITHUB</a>`,
-  `<a class="btn" href="${LINKS.studio}" ${ext}>STUDIO AGNI</a>`,
-  LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : "",
-  LINKS.cv ? `<a class="btn" href="${LINKS.cv}" ${ext}>CV</a>` : ""
+  LINKS.cv ? `<a class="btn" href="${LINKS.cv}" download>DOWNLOAD CV</a>` : ""
 ].join("");
-$("studioLinks").innerHTML = [
-  `<a class="btn" href="${LINKS.studio}" ${ext}>STUDIO AGNI</a>`,
-  LINKS.facebook ? `<a class="btn" href="${LINKS.facebook}" ${ext}>AGNI FACEBOOK</a>` : ""
-].join("");
+$("studioLinks").innerHTML = [["WEBSITE",LINKS.studio],["FACEBOOK",LINKS.facebook],["LINKEDIN",LINKS.studioLinkedin]]
+  .map(([n,u]) => `<a class="btn" href="${u}" ${ext} aria-label="Agni Studios ${n.toLowerCase()}">${n}</a>`).join("");
 $("disciplines").innerHTML = disciplines.map((d,i) => `<li><span>0${i+1}</span>${d}</li>`).join("");
 $("skills").innerHTML = skills.map(([t,l]) => `<div><h3>${t}</h3><p>${l.join(", ")}</p></div>`).join("");
 
