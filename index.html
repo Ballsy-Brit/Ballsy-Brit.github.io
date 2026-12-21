@@ -4,89 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md. Tawhidul Hoque | Game Developer</title>
-<meta name="description" content="Game developer at Agni Game Studio: gameplay, systems, AI, tech art, audio and level design.">
-<link rel="stylesheet" href="style.css?v=8">
+<meta name="description" content="Game developer focused on gameplay programming, modular systems, AI and technical art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
-<div class="hud"><span>LEVEL PROGRESS</span><div class="bar"><i id="prog"></i></div></div>
-<div id="toast" role="status"></div>
+<div class="hud" aria-hidden="true"><span>AGNI_OS</span><div class="bar"><i id="prog"></i></div></div>
+<nav class="nav" aria-label="Primary">
+  <a href="#top" class="brand">AGNI_OS</a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+    <li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#showreel">Showreel</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
 <header class="hero" id="top">
-  <h1 id="name" aria-label="Md. Tawhidul Hoque"></h1>
-  <p class="role">- <span id="role"></span><b class="cur">_</b> -</p>
-  <div class="hero-row">
-    <div class="hero-main">
-  <pre class="boot" id="boot" aria-hidden="true"></pre>
-  <div class="cta">
-    <a class="btn red" href="https://ballsy-brit.itch.io/ouroboros-game" target="_blank" rel="noopener">Play Ouroboros</a>
-    <a class="btn" href="https://studio.agni.com" target="_blank" rel="noopener">Studio Agni</a>
-    <a class="btn" href="https://github.com/Ballsy-Brit/Public-Version-Project-Ouroboros" target="_blank" rel="noopener">Project repo</a>
+  <div class="hero-text">
+    <p class="meta">Status: available</p>
+    <h1>MD. TAWHIDUL HOQUE</h1>
+    <p class="role">GAME DEVELOPER</p>
+    <p class="intro">Game developer focused on gameplay programming, modular systems, intelligent AI and immersive interactive experiences. Experienced in game development, technical art, level design and creative problem-solving.</p>
+    <div class="cta" id="heroLinks"></div>
   </div>
-  <div class="chips" id="chips"></div>
-    </div>
   <figure class="avatar">
     <img id="sil" src="avatar-default.webp" alt="Portrait avatar">
     <img id="photo" alt="Portrait of Md. Tawhidul Hoque" hidden>
     <figcaption>PLAYER 01</figcaption>
   </figure>
-  </div>
+  <ul class="disciplines" id="disciplines"></ul>
 </header>
 
 <main>
-<section data-title="01 PLAYER_PROFILE" data-ach="Profile loaded">
-  <h2></h2>
+<section id="about">
+  <h2><span class="idx">01</span>About and experience</h2>
   <div class="two">
-    <div class="panel">
-      <pre class="sheet">PLAYER : Md. Tawhidul Hoque
-CLASS  : Game Developer
-GUILD  : Agni Game Studio
-JOINED : Oct 2025
-QUESTS : Horror, Top-down action,
-         Survival horror
-STATUS : Active</pre>
-      <p class="type" data-text="C:\AGNI> type about.txt&#10;Game developer at Agni Game Studio. I build gameplay systems, enemy AI, shaders, VFX, audio and levels across horror, action and survival games."></p>
+    <div>
+      <p class="lead">I build gameplay systems, enemy AI, shaders, VFX, audio and levels across horror, action and survival games.</p>
+      <p class="muted">Based in Bangladesh and working remotely. Personal projects are where I test ideas; studio work is where I ship them with a team.</p>
     </div>
-    <div class="panel">
-      <h3>Specializations</h3>
-      <ul class="list" id="specs"></ul>
-    </div>
+    <article class="panel exp">
+      <p class="meta">Professional experience</p>
+      <h3>Junior Game Developer</h3>
+      <p class="muted">Studio Agni &middot; Joined Oct 2025 &middot; Current</p>
+      <p class="small">Employed at Studio Agni, an independent studio. Not a personal studio.</p>
+      <div class="cta" id="studioLinks"></div>
+    </article>
   </div>
 </section>
 
-<section data-title="02 SHOWCASE_REEL" data-ach="Reel unlocked">
-  <h2></h2>
-  <div class="grid" id="reel"></div>
-  <p class="more"><a href="https://www.youtube.com/playlist?list=PLxhPj5APQwK2ZCfQpdn5zuvG6CC72FgKU" target="_blank" rel="noopener">[ + ] Load more devlogs on YouTube</a></p>
+<section id="expertise">
+  <h2><span class="idx">02</span>Technical expertise</h2>
+  <div class="skills" id="skills"></div>
+  <p class="muted small">Also used: <span id="extra"></span></p>
 </section>
 
-<section data-title="03 QUESTS" data-ach="Quest log opened">
-  <h2></h2>
-  <div class="grid" id="gamelist"></div>
+<section id="projects">
+  <h2><span class="idx">03</span>Projects</h2>
+  <div class="group pro">
+    <h3 class="gh">Professional projects</h3>
+    <p class="muted">Projects developed through my professional work at Studio Agni.</p>
+    <div class="grid" id="pro"></div>
+  </div>
+  <div class="group">
+    <h3 class="gh">Personal projects</h3>
+    <p class="muted">Independent experiments and personal game development projects.</p>
+    <div class="grid" id="personal"></div>
+  </div>
 </section>
 
-<section data-title="04 ABILITIES" data-ach="Abilities learned">
-  <h2></h2>
-  <div class="grid" id="abilities"></div>
+<section id="showreel">
+  <h2><span class="idx">04</span>Showreel</h2>
+  <p class="muted">Technical demonstrations of systems, AI and shaders I built.</p>
+  <div class="grid vids" id="reel"></div>
+  <p class="more"><a href="https://www.youtube.com/playlist?list=PLxhPj5APQwK2ZCfQpdn5zuvG6CC72FgKU" target="_blank" rel="noopener">Watch the full playlist on YouTube</a></p>
 </section>
 
-<section data-title="05 INVENTORY" data-ach="Inventory equipped">
-  <h2></h2>
-  <div class="grid" id="inventory"></div>
-</section>
-
-<section data-title="06 JOIN_MY_PARTY" data-ach="Party invite sent">
-  <h2></h2>
+<section id="contact">
+  <h2><span class="idx">05</span>Contact</h2>
   <div class="cta">
-    <a class="btn red" href="mailto:tawhidwasee2023@gmail.com">tawhidwasee2023@gmail.com</a>
+    <a class="btn primary" href="mailto:tawhidwasee2023@gmail.com">tawhidwasee2023@gmail.com</a>
     <a class="btn" href="https://www.linkedin.com/in/md-tawhidul-hoque-8787b5201" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://youtube.com/@ballsybrit" target="_blank" rel="noopener">YouTube</a>
     <a class="btn" href="https://ballsy-brit.itch.io/" target="_blank" rel="noopener">itch.io</a>
     <a class="btn" href="https://discord.com/users/744272463847751743" target="_blank" rel="noopener">Discord: ballsybrit</a>
   </div>
-  <p class="quote type" data-text="One more bug fix usually means three additional hours of suffering."></p>
+  <p class="quote">One more bug fix usually means three additional hours of suffering.</p>
 </section>
 </main>
 <footer>INSERT COIN TO CONTINUE<span class="cur">_</span></footer>
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>
